@@ -11,6 +11,9 @@ import androidx.compose.ui.unit.dp
 fun HomeScreen(
     onOpenForm: () -> Unit,
     onOpenDevices: () -> Unit,
+    onOpenDeviceInfo: () -> Unit,
+    onOpenNotes: () -> Unit,
+    onOpenLinks: () -> Unit,
     onExit: () -> Unit
 ) {
     Column(
@@ -35,6 +38,27 @@ fun HomeScreen(
             onClick = onOpenDevices,
             modifier = Modifier.fillMaxWidth()
         ) { Text("Open Devices") }
+
+        Spacer(Modifier.height(12.dp))
+
+        Button(
+            onClick = onOpenDeviceInfo,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Device Info") }
+
+        Spacer(Modifier.height(12.dp))
+
+        Button(
+            onClick = onOpenNotes,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Notes") }
+
+        Spacer(Modifier.height(12.dp))
+
+        Button(
+            onClick = onOpenLinks,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Links") }
 
         Spacer(Modifier.height(24.dp))
 

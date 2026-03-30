@@ -8,11 +8,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.camryn.developertoolkit.model.Device
 import com.camryn.developertoolkit.ui.AddDeviceScreen
+import com.camryn.developertoolkit.ui.DeviceInfoScreen
 import com.camryn.developertoolkit.ui.DeviceViewModel
 import com.camryn.developertoolkit.ui.FormScreen
 import com.camryn.developertoolkit.ui.HelloScreen
 import com.camryn.developertoolkit.ui.HomeScreen
+import com.camryn.developertoolkit.ui.LinksScreen
+import com.camryn.developertoolkit.ui.NotesScreen
 import com.camryn.developertoolkit.viewmodel.ClientViewModel
+import com.camryn.developertoolkit.viewmodel.LinksViewModel
+import com.camryn.developertoolkit.viewmodel.NotesViewModel
 
 @Composable
 fun AppNavGraph(
@@ -20,6 +25,8 @@ fun AppNavGraph(
 ) {
     val clientVm: ClientViewModel = viewModel()
     val deviceVm: DeviceViewModel = viewModel()
+    val notesVm: NotesViewModel = viewModel()
+    val linksVm: LinksViewModel = viewModel()
 
     val navController = rememberNavController()
 
@@ -29,6 +36,9 @@ fun AppNavGraph(
             HomeScreen(
                 onOpenForm = { navController.navigate(Routes.FORM) },
                 onOpenDevices = { navController.navigate(Routes.DEVICES) },
+                onOpenDeviceInfo = { navController.navigate(Routes.DEVICE_INFO) },
+                onOpenNotes = { navController.navigate(Routes.NOTES) },
+                onOpenLinks = { navController.navigate(Routes.LINKS) },
                 onExit = onExit
             )
         }
@@ -64,6 +74,19 @@ fun AppNavGraph(
                     navController.popBackStack()
                 }
             )
+        }
+
+        // ✅ NEW SCREENS ADDED HERE
+        composable(Routes.DEVICE_INFO) {
+            DeviceInfoScreen()
+        }
+
+        composable(Routes.NOTES) {
+            NotesScreen(notesVm)
+        }
+
+        composable(Routes.LINKS) {
+            LinksScreen(linksVm)
         }
     }
 }

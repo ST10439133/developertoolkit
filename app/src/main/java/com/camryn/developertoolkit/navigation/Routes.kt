@@ -6,4 +6,10 @@ object Routes {
     const val HELLO = "hello"
     const val DEVICES = "devices"
     const val ADD_DEVICE = "add_device"
+
+    const val DEVICE_INFO = "device_info"
+
+    const val NOTES = "notes"
+
+    const val LINKS = "links"
 }
